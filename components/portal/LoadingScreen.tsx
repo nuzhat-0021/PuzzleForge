@@ -33,10 +33,12 @@ export function LoadingScreen({ isActive, onComplete }: LoadingScreenProps) {
 
   useEffect(() => {
     if (!isActive) {
-      setProgress(0);
-      setTip(LOADING_TIPS[0]);
+      const frame = requestAnimationFrame(() => {
+        setProgress(0);
+        setTip(LOADING_TIPS[0]);
+      });
       completedRef.current = false;
-      return;
+      return () => cancelAnimationFrame(frame);
     }
 
     const startTime = performance.now();

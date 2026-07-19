@@ -46,7 +46,16 @@ export function LoadingParticles({ count = 30 }: { count?: number }) {
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
+    let active = true;
+    const frame = requestAnimationFrame(() => {
+      if (active) {
+        setIsMounted(true);
+      }
+    });
+    return () => {
+      active = false;
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   const particles = useMemo(() => {
