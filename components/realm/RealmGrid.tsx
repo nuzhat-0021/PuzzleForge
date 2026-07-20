@@ -190,7 +190,12 @@ const REALMS = [
 /*  Grid                                                               */
 /* ------------------------------------------------------------------ */
 
-export function RealmGrid() {
+interface RealmGridProps {
+  targetPath?: string;
+  role?: "player" | "creator";
+}
+
+export function RealmGrid({ targetPath = "/player/avatar", role = "player" }: RealmGridProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 w-full max-w-5xl mx-auto px-4">
       {REALMS.map((realm, i) => (
@@ -201,6 +206,8 @@ export function RealmGrid() {
           icon={realm.icon}
           accentColor={realm.accentColor}
           delay={i * 0.12}
+          targetPath={targetPath}
+          role={role}
         />
       ))}
     </div>

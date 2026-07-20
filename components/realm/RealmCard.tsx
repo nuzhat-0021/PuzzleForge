@@ -20,6 +20,8 @@ interface RealmCardProps {
   icon: React.ReactNode;
   accentColor: string;   // hex like "#60a5fa"
   delay?: number;        // stagger index (seconds)
+  targetPath?: string;   // route destination on click
+  role?: "player" | "creator";
 }
 
 /* ------------------------------------------------------------------ */
@@ -48,6 +50,8 @@ export function RealmCard({
   icon,
   accentColor,
   delay = 0,
+  targetPath = "/player/avatar",
+  role = "player",
 }: RealmCardProps) {
   const router = useRouter();
   const cardRef = useRef<HTMLDivElement>(null);
@@ -85,7 +89,11 @@ export function RealmCard({
   const handleClick = () => {
     if (clicked) return;
     setClicked(true);
-    setTimeout(() => router.push("/player/avatar"), 600);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("selectedRole", role);
+      localStorage.setItem("selectedRealm", title);
+    }
+    setTimeout(() => router.push(targetPath), 600);
   };
 
   /* ---------- Derived colour helpers ---------- */
